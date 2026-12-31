@@ -134,7 +134,7 @@ git clone https://github.com/AAFLY99/MiniX-PHP.git
 cd MiniX-PHP
 ```
 
-1. Create a Supabase project. For an empty database, run [`schema.sql`](schema.sql) in its SQL editor.
+1. Create a Supabase project. To start empty, run [`schema.sql`](schema.sql) in its SQL editor. Skip that file if you are restoring a backup.
 2. Copy `.env.example` to `.env` and fill in `DATABASE_URL`. Never commit `.env`.
 3. Build and run with Docker, then open http://localhost:8080:
 
