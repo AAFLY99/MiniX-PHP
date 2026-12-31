@@ -1,5 +1,5 @@
 <?php
-require_once "DBTesT.php"; // ensures $conn is defined as a valid PG connection
+require_once __DIR__ . "/../src/db.php";
 
 $message = "";
 
@@ -23,10 +23,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $confirm_password = $_POST["confirm_password"] ?? "";
 
     $errors = validate_input($username, $password_raw, $confirm_password);
-
-    if (!$conn) {
-        $errors[] = "❌ Unable to connect to the database.";
-    }
 
     if (empty($errors)) {
         $password = password_hash($password_raw, PASSWORD_DEFAULT);

@@ -1,5 +1,5 @@
 <?php
-require_once "DBTesT.php";
+require_once __DIR__ . "/../src/db.php";
 session_start(); // ضروري لاستخدام الجلسة
 
 $message = "";
@@ -21,10 +21,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     $errors = validate_input($username, $password_raw);
 
-    if (!$conn) {
-        $errors[] = "❌ Unable to connect to the database.";
-    }
-
     if (empty($errors)) {
         // نجلب أيضاً id من جدول users
         $result = pg_query_params($conn, "SELECT id, password FROM users WHERE username = $1", [$username]);
@@ -36,7 +32,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 $_SESSION["user_id"] = $row['id']; // ← هذه هي الإضافة الأهم
                 $_SESSION["success"] = "✅ Login successful!";
 
-                header("Location: home.php");
+                header("Location: index.php");
                 exit;
             } else {
                 $message = "❌ Invalid username or password.";
@@ -58,9 +54,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <script>
         function togglePassword() {
             const pw = document.getElementById("password");
-            const cpw = document.getElementById("confirm_password");
             pw.type = pw.type === "password" ? "text" : "password";
-            cpw.type = cpw.type === "password" ? "text" : "password";
         }
     </script>
 </head>
@@ -74,10 +68,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         <br><br><br><br>
         <input type="password" name="password" id="password" placeholder="Enter your password" required>
         <p class="smalltext">Password is case-sensitive.</p>
-        <di style="margin-top: 5px; display: flex;">
+        <div style="margin-top: 5px; display: flex;">
                 <input type="checkbox" id="showPassword" onclick="togglePassword()">
-                <label for="showPassword" style="margin-top: 8px;">Show Passwords</label>
-            </di>
+                <label for="showPassword" style="margin-top: 8px;">Show Password</label>
+            </div>
         <br><br>
         <button type="submit">Sign In</button>
         <p class="smalltext" style="text-align: center;">

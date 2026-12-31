@@ -134,9 +134,24 @@ git clone https://github.com/AAFLY99/MiniX-PHP.git
 cd MiniX-PHP
 ```
 
-Configure your database credentials and Supabase connection settings.
+1. Create a Supabase project. To start empty, run [`schema.sql`](schema.sql) in its SQL editor. Skip that file if you are restoring a backup.
+2. Copy `.env.example` to `.env` and fill in `DATABASE_URL`. Never commit `.env`.
+3. Build and run with Docker, then open http://localhost:8080:
 
-Run the project using a local PHP server or XAMPP environment.
+```bash
+docker build -t minix .
+docker run --rm -p 8080:8080 --env-file .env minix
+```
+
+To run without Docker, set `DATABASE_URL` in your shell and use PHP with the `pgsql` extension:
+
+```bash
+php -S localhost:8080 -t public
+```
+
+### Deploy on Railway
+
+Railway builds the `Dockerfile` automatically. Add `DATABASE_URL` under the service's Variables. Use the Supabase **Session pooler** connection string.
 
 ---
 

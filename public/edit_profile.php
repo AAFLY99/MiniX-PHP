@@ -1,9 +1,9 @@
 <?php
-require_once "DBTesT.php";
+require_once __DIR__ . "/../src/db.php";
 session_start();
 
 if (!isset($_SESSION["user_id"])) {
-    header("Location: login.php");
+    header("Location: log.php");
     exit;
 }
 
@@ -71,7 +71,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 <head>
     <meta charset="UTF-8">
     <title>Edit Profile</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="Style.css">
     <script>
         function togglePassword() {
             const pw = document.getElementById("password");
@@ -108,7 +108,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
             <br>
             <button type="submit">💾 Update Profile</button>
-            <p style="margin-top: 10px;"><a href="home.php">⬅️ Back to Home</a></p>
+            <p style="margin-top: 10px;"><a href="index.php">⬅️ Back to Home</a></p>
         </form>
 </body>
 </html>
