@@ -1,5 +1,5 @@
 <?php
-require_once "DBTesT.php";
+require_once __DIR__ . "/../src/db.php";
 session_start();
 
 if (!isset($_SESSION["user_id"])) {

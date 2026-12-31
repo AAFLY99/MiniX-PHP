@@ -264,6 +264,10 @@ margin: 20px auto;
 :root {
     --primary: #4caf50;
     --danger: #ee6258;
+    --info: #2196f3;
+    --gray-dark: #333;
+    --gray-light: #f0f0f0;
+    --shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
     --text-gray: #555;
     --text-light: rgb(103, 102, 102);
     --bg-light: #fafafa;
